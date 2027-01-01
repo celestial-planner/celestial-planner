@@ -12862,9 +12862,9 @@ async function run(download){
 const c=await open(),todo=all().filter(o=>!THUMB[o.n]);let i=0,done=0,failed=0;
 const one=async()=>{while(i<todo.length){const o=todo[i++],u=url(o);try{
 let r=c&&await c.match(u);
-if(!r){if(!download)continue;r=await fetch(u);if(!r.ok||!/jpeg/.test(r.headers.get('content-type')))throw 0;if(c)await c.put(u,r.clone()).catch(()=>{})}
+if(!r){if(!download)continue;r=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined});if(!r.ok||!/jpeg/.test(r.headers.get('content-type')))throw 0;if(c)await c.put(u,r.clone()).catch(()=>{})}
 THUMB[o.n]=await b64(await r.blob())}catch(e){failed++}
-if(download)msg.textContent=`Loading ${++done} of ${todo.length}`}};
+if(download){msg.textContent=`Loading ${++done} of ${todo.length}`;if(done%12==0)draw()}}};
 await Promise.all([one(),one(),one(),one()]);
 draw();const left=count();
 msg.textContent=download?(failed?`${failed} did not load. Tap Load images to try again.`:c?'Images saved on this device.':'Images loaded, but this browser could not save them.'):(left?`${left} images not yet on this device.`:'')}
