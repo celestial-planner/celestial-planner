@@ -32,7 +32,7 @@ header #moon{flex:1 1 17rem;margin-left:auto;justify-content:flex-end;text-align
 header .h{justify-content:flex-start}header h1{text-align:left}header #sync{display:block;text-align:left}header #sync:empty{display:none}
 .hr{align-items:flex-start}.hs{flex:1 1 17rem;margin-left:auto;text-align:right}header .hs #moon{margin:0}header .hs p{text-align:right;margin:.4rem 0 0}
 header .c :is(input,select){box-sizing:border-box;min-width:0;padding-left:.2rem;padding-right:.2rem}header #date{width:7.4rem}header #site{width:8.4rem}header #latv,header #lonv{width:4.5rem;text-align:center}header .c{column-gap:.5rem}
-.cam{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.4rem .7rem;margin:.5rem 0 0}header .cam input[type=number]{width:4rem;display:inline-block}
+.cam{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.4rem .7rem;margin:.5rem 0 0}header .cam input[type=number]{width:4rem;display:inline-block}#camr{max-width:100%}
 .tip{background:#fff;color:#0070ba;font-weight:600}.red .tip{background:transparent;color:var(--fg)}
 .hs{min-width:0;max-width:100%}header .h{flex-wrap:wrap;row-gap:.4rem}
 #dcol{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}.red #mrow #red{color:var(--fg)}#mrow{display:flex;align-items:center;gap:.8rem}#mrow #moon{flex:1;min-width:0}#mrow #red{flex:none;color:#d00;white-space:nowrap}header .c{align-items:flex-start}header .c .sb{align-self:flex-start;margin-top:1.1rem}
@@ -62,9 +62,7 @@ header .tip{box-sizing:border-box;display:inline-flex;align-items:center;justify
 </div>
 
 <div class="hs"><div id="mrow"><div id="moon"></div><button id="red">Red light</button></div><div><div class="cam"><span>Image frame:</span>
-<span><input type="radio" name="camr" id="cs50" value="s50" checked> <label for="cs50" style="display:inline;border:1px solid var(--mut);border-radius:4px;cursor:pointer;padding:.2rem .35rem">Seestar S50 Pro (1.4° × 2.45°)</label></span>
-<span><input type="radio" name="camr" id="ccus" value="custom"> <label for="ccus" style="display:inline;border:1px solid var(--mut);border-radius:4px;cursor:pointer;padding:.2rem .35rem">Custom</label></span>
-<span id="cbox" hidden>width <input id="fw" type="number" min=".05" max="30" step=".05" value="1.4">° × height <input id="fh" type="number" min=".05" max="30" step=".05" value="2.45">°</span><input id="cam" type="hidden" value="s50"></div></div></div>
+<select id="camr" aria-label="Image frame"><option value="s50">Seestar S50 Pro (1.4° × 2.45°)</option><option value="s50o">Seestar S50 (0.73° × 1.29°)</option><option value="s30">Seestar S30 (1.2° × 2.13°)</option><option value="s30plus">Seestar S30 Plus (1.5° × 2.66°)</option><option value="s30pro">Seestar S30 Pro (2.24° × 3.99°)</option><option value="z2600">ZWO 2600 camera</option><option value="z533">ZWO 533 camera</option><option value="custom">Custom</option></select> <span id="flbox" hidden>telescope focal length <input id="fl" type="number" min="50" max="5000" step="1" value="400"> mm <small id="flfov" style="display:inline"></small></span> <span id="cbox" hidden>width <input id="fw" type="number" min=".05" max="30" step=".05" value="1.4">° × height <input id="fh" type="number" min=".05" max="30" step=".05" value="2.45">°</span><input id="cam" type="hidden" value="s50"></div></div></div>
 </div>
 </header><div class="top"><div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:0;margin:.75rem 0 .4rem"><h2 style="margin:0;font-size:1.05rem">Altitude through the night</h2><div style="flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;gap:.4rem 0"><button type="button" class="what" data-info="alt">Help</button><span id="schw"><input type="checkbox" id="sch"> <label for="sch" style="display:inline;border:1px solid var(--mut);border-radius:4px;cursor:pointer;padding:.2rem .3rem">Suggest a schedule</label></span></div></div><div id="chart"></div>
@@ -355,11 +353,12 @@ return`<polyline fill="none" style="stroke:${col}" stroke-width="7" opacity=".4"
 const tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const STEP=3e5;
 const face=(v,i)=>v===''||isNaN(v)?'':Math.abs(+v)+' '+(+v<0?'SW':'NE')[i];
-const frame=()=>{const w=$('fw').value*60,h=$('fh').value*60;return $('cam').value=='custom'&&w>0&&h>0?[w,h]:[83,147]};
-document.querySelectorAll('[name=camr]').forEach(r=>r.onchange=()=>{$('cam').value=r.value});
+const SCOPES={s50:[83,147],s50o:[43.8,77.4],s30:[72,127.8],s30plus:[90,159.6],s30pro:[134.4,239.4]},SENSORS={z2600:[23.5,15.7],z533:[11.31,11.31]};
+const frame=()=>{const c=$('cam').value,f=+$('fl').value;if(SENSORS[c])return SENSORS[c].map(d=>2*Math.atan(d/2/(f>0?f:400))*10800/Math.PI);const w=$('fw').value*60,h=$('fh').value*60;return c=='custom'&&w>0&&h>0?[w,h]:SCOPES[c]||SCOPES.s50};
+$('camr').onchange=()=>{$('cam').value=$('camr').value};
 const lefts=[...document.querySelectorAll('.oct label')].map(l=>[l,parseFloat(l.style.left)]);
 $('swap').onclick=()=>{$('flip').value=$('flip').value=='1'?'0':'1';save();draw()};
-function show(){const f=$('flip').value=='1';$('swap').setAttribute('aria-pressed',f);for(const[l,x]of lefts)l.style.left=(f?+(100-x).toFixed(1):x)+'%';$($('cam').value=='custom'?'ccus':'cs50').checked=true;$('cbox').hidden=$('cam').value!='custom';$('latv').value=face($('lat').value,0);$('lonv').value=face($('lon').value,1)}
+function show(){const f=$('flip').value=='1';$('swap').setAttribute('aria-pressed',f);for(const[l,x]of lefts)l.style.left=(f?+(100-x).toFixed(1):x)+'%';$('camr').value=$('cam').value;$('flbox').hidden=!SENSORS[$('cam').value];$('flfov').textContent=SENSORS[$('cam').value]?`(${frame().map(m=>(m/60).toFixed(2)+'°').join(' × ')})`:'';$('cbox').hidden=$('cam').value!='custom';$('latv').value=face($('lat').value,0);$('lonv').value=face($('lon').value,1)}
 ['lat','lon'].forEach((id,i)=>$(id+'v').onchange=()=>{const m=$(id+'v').value.trim().replace(/\u2212/g,'-').match(i?/^(-?\d+(?:\.\d+)?)\s*\u00b0?\s*([EW]?)$/i:/^(-?\d+(?:\.\d+)?)\s*\u00b0?\s*([NS]?)$/i);
 if(!m||Math.abs(+m[1])>(i?180:90))return show();
 // a bare number keeps the hemisphere already shown
@@ -511,7 +510,7 @@ for(let pass=0;pass<3;pass++)tags.forEach((g,k)=>spots[k]=spot(g,k));
 tags.forEach((g,k)=>{const c=spots[k];if(c)curves+=`<text x="${c.x.toFixed(1)}" y="${(c.y+3.2).toFixed(1)}" text-anchor="middle" style="fill:${g.col};font-weight:700;stroke:var(--bg);stroke-width:2.5px;paint-order:stroke">${g.n}</text>`});
 $('chart').innerHTML=`<svg viewBox="0 0 340 194" role="img" aria-label="Altitude of targets and Moon" style="font-size:8px;fill:var(--mut)"><clipPath id="cp"><rect x="28" y="0" width="304" height="178"/></clipPath>${g}<g clip-path="url(#cp)">${curves}<polyline fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 4" points="${line(t=>moon(days(t)))}"/></g></svg>
 <div class="c">${key}</div>${sky(ts.filter(t=>t>=D[0]&&t<=D[1]),la,lo,names,C)}`+(names.length>C.length?'<small>Showing the first 13 ticked targets.</small>':'')+(names.length?'':'<small>Tick targets to plot them.</small>')}
-const save=()=>{try{localStorage.setItem('p4',JSON.stringify(['lat','lon',...IDS,'hi','len','site','nrec','cam','fw','fh','flip'].map(i=>$(i).value)))}catch(e){}};
+const save=()=>{try{localStorage.setItem('p4',JSON.stringify(['lat','lon',...IDS,'hi','len','site','nrec','cam','fw','fh','flip','fl'].map(i=>$(i).value)))}catch(e){}};
 const n=new Date(Date.now()-432e5);$('date').value=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 // one time: limits this browser saved at the old 40° default become 10°
@@ -523,7 +522,7 @@ const moved=o=>{if(o['Nevada City']=='39.26,-121.02')o['Nevada City']='39.27,-12
 let P={'Nevada City':'39.27,-120.98'};try{Object.assign(P,JSON.parse(localStorage.getItem('places')));moved(P)}catch(e){}
 const opts=v=>{$('site').innerHTML=Object.keys(P).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="">Custom</option>';$('site').value=v};
 opts('Nevada City');[$('lat').value,$('lon').value]=P['Nevada City'].split(',');
-try{const o=JSON.parse(localStorage.getItem('p2')),M=Math.max,s3=JSON.parse(localStorage.getItem('p3'))||o&&[o[0],o[1],o[2],M(o[2],o[3]),o[3],M(o[3],o[4]),o[4],M(o[4],o[5]),o[5],M(o[5],o[2]),o[6],o[7],o[8]];const s=JSON.parse(localStorage.getItem('p4'))||s3&&[s3[0],s3[1],...[0,1,2,3,4,5,6,7].flatMap(i=>[s3[2+i],M(s3[2+i],s3[2+(i+1)%8])]),...s3.slice(10)];if(s)['lat','lon',...IDS,'hi','len','site','nrec','cam','fw','fh','flip'].forEach((i,k)=>{if(s[k]!==undefined)$(i).value=s[k]})}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('p2')),M=Math.max,s3=JSON.parse(localStorage.getItem('p3'))||o&&[o[0],o[1],o[2],M(o[2],o[3]),o[3],M(o[3],o[4]),o[4],M(o[4],o[5]),o[5],M(o[5],o[2]),o[6],o[7],o[8]];const s=JSON.parse(localStorage.getItem('p4'))||s3&&[s3[0],s3[1],...[0,1,2,3,4,5,6,7].flatMap(i=>[s3[2+i],M(s3[2+i],s3[2+(i+1)%8])]),...s3.slice(10)];if(s)['lat','lon',...IDS,'hi','len','site','nrec','cam','fw','fh','flip','fl'].forEach((i,k)=>{if(s[k]!==undefined)$(i).value=s[k]})}catch(e){}
 if(!P[$('site').value])$('site').value=Object.keys(P).find(n=>P[n]==$('lat').value+','+$('lon').value)||'';
 else[$('lat').value,$('lon').value]=P[$('site').value].split(',');
 const cleanRate=v=>Object.fromEntries(Object.entries(v&&typeof v=='object'?v:{}).filter(([k,n])=>[1,2,3].includes(n)));
@@ -12787,7 +12786,7 @@ if(old&&!Object.values(photos).includes(old))assets.delete(old).catch(()=>{})}
 catch(e){note(n,'Your photo was not saved. Please try again.')}};
 (async()=>{try{assets=window.claude&&await claude.use('assets');if(assets)draw()}catch(e){}})();
 // Online saving: one private document per kind of setting, with this browser as a backup copy
-const FIELDS=['lat','lon',...IDS,'hi','len','site','nrec','cam','fw','fh','flip'],KEYS=['places','sites','mine','p4','skip','ticks','photos','rate'];
+const FIELDS=['lat','lon',...IDS,'hi','len','site','nrec','cam','fw','fh','flip','fl'],KEYS=['places','sites','mine','p4','skip','ticks','photos','rate'];
 const local=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const tk=local('ticks');if(tk&&tk.auto===false){auto=false;for(const n of tk.sel||[])sel.add(n)}
 const state=()=>({rate,photos,places:P,sites,mine,p4:FIELDS.map(i=>$(i).value),skip:[...skip],ticks:{auto,sel:auto?[]:[...sel]}});
