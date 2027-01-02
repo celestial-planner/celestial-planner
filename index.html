@@ -81,7 +81,7 @@ header .tip{box-sizing:border-box;display:inline-flex;align-items:center;justify
 <span><input type="radio" name="ord" value="name" id="o6"> <label for="o6" style="display:inline">Name</label></span>
 <span><input type="radio" name="ord" value="out" id="o9"> <label for="o9" style="display:inline">Not included</label></span></div>
 <div class="c" style="border-top:2px solid var(--mut);margin-top:.5rem;padding-top:.5rem"><label style="flex:1">Search catalog<input id="q" type="search" placeholder="M51, NGC 2403, Veil" autocomplete="off"></label><button id="qx" style="align-self:end">Clear search</button></div><div id="found" aria-live="polite"></div>
-<details style="border-bottom:2px solid var(--mut);padding-bottom:.6rem"><summary>Add an object by hand</summary><div class="c"><label>Name<input id="cn"></label><label>Type<select id="ck"><option>Nebula</option><option>Galaxy</option><option>Cluster</option></select></label><label>RA (hours)<input id="cra" placeholder="5 41 06"></label><label>Dec (degrees)<input id="cde" placeholder="+35 51"></label><label>Size (arcmin)<input id="csz" type="number" min="0"></label><button id="cadd" style="align-self:end">Add target</button></div><small id="cmsg" role="status"></small></details>
+<details style="border-bottom:2px solid var(--mut);padding-bottom:.6rem"><summary>Add an object by hand</summary><div class="c" style="align-items:flex-start"><label>Name<input id="cn"></label><label>Type<select id="ck"><option>Nebula</option><option>Galaxy</option><option>Cluster</option></select></label><label>RA (hours)<input id="cra" placeholder="5 41 06"></label><div id="cpair" style="display:flex;align-items:flex-start;gap:.5rem;max-width:100%"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;width:13.3rem;min-width:0;flex:0 1 auto"><label style="align-self:stretch">Dec (degrees)<input id="cde" placeholder="+35 51"></label><button id="cadd" disabled>Add object</button></div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:.4rem"><label>Size (arcmin)<input id="csz" type="number" min="0"></label><button id="cclear" type="button">Clear fields</button><button id="ccancel" type="button" hidden>Cancel edit</button></div></div><label id="cpicw" style="align-self:flex-start" hidden>Picture (optional)<input id="cpic" type="file" accept="image/*"></label></div><small id="cmsg" role="status"></small></details>
 <p style="text-align:center;margin:.6rem 0 .3rem">Click on Target Name for additional information<span id="tot" style="margin-left:2.5rem;white-space:nowrap"></span></p>
 <div id="list"></div>
 </div></aside><div class="sched">
@@ -93,7 +93,7 @@ header .tip{box-sizing:border-box;display:inline-flex;align-items:center;justify
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:.75rem 0 .4rem"><h2 style="margin:0">Seestar entry list</h2><button id="copyent">Copy list</button><small id="cpm" role="status"></small></div><p>Enter these into Plan in the Seestar app. Times are trimmed to 10-minute steps.</p><textarea id="ent" readonly aria-label="Seestar entry list"></textarea>
 <small style="margin-top:.75rem">Catalog data: <a href="https://github.com/mattiaverga/OpenNGC" style="color:var(--acc)">OpenNGC</a> by Mattia Verga, CC BY-SA 4.0. Sharpless entries and some nebula sizes are approximate. Thumbnails: Digitized Sky Survey (DSS2), via CDS hips2fits.</small>
 <p style="font-size:.8rem;color:var(--mut);margin:.75rem 0 0">Celestial Target Planner Ver. 1.0 · © 2027 Jeffrey C. Anderson. All rights reserved.</p>
-</div></div></main><dialog id="info" aria-label="Help"><div id="infot"></div><form method="dialog"><button>Close</button></form></dialog><template id="info-sched"><h2>Suggested schedule</h2><ul><li>Divides the dark part of the night among your ticked targets, showing when to shoot each one.</li><li>With ‘Recommended by Claude’ selected, targets are picked and ticked for you until you change the ticks yourself.</li><li>‘Max recommendations’ sets how many targets are picked (1 to 14).</li><li>‘Highest altitude’ stops a target being scheduled while it is higher than this, for example to avoid the area straight overhead.</li><li>Fainter targets get more time than bright ones. You can change a target’s brightness rating in its details.</li><li>A target that isn’t clear long enough, or doesn’t fit with the others, is listed as not scheduled.</li><li>The Seestar entry list below gives the same plan with times ready to enter into the Seestar app.</li></ul></template><template id="info-alt"><h2>Altitude through the night</h2><ul><li>Shows how high each plotted target is during the night. Time runs left to right, altitude bottom to top.</li><li>The dashed upright lines mark the start and end of full darkness (Sun 18° below the horizon).</li><li>A curve is solid while the target is above your minimum altitude for that direction, and dashed while it is below.</li><li>A wide, faded band on a curve marks the time suggested for shooting it.</li><li>The black dashed Moon curve shows when the Moon is up.</li><li>Tap on a trace name to remove it and untick that target.</li></ul></template><template id="info-sky"><h2>Dark-sky Paths</h2><ul><li>A map of the sky at your selected site. The center is straight overhead (zenith) and the outer circle is the horizon.</li><li>The shaded shape within the circle is your clear sky, set by the Minimum Altitude Limits boxes spaced at 16 points of the compass around the circle. Each limit can be adjusted from 0 to 90 degrees.</li><li>Each numbered line is a target’s path during darkness, with an arrow showing which way it moves. A path is solid inside your clear sky and dashed outside it.</li><li>‘Swap E and W’ mirrors the picture horizontally.</li></ul></template><template id="info-targets"><h2>Targets</h2><ul><li>Lists objects that are clear for at least an hour of darkness on your date, at your site.</li><li>Tick a target to plot it and build the schedule. ‘Clear targets’ removes all ticks.</li><li>Use ‘Type’ and ‘Order by’ to filter and sort the list.</li><li>Tap a target’s name to reveal additional information: its times, direction, size within the captured image, and brightness rating.</li><li>Click on an image thumbnail to enlarge it.</li><li class="for-photo"><b>If a target has no image, you can add one from your own computer, phone or tablet.</b> Choose ‘Add my photo’ on that target, then pick the picture. You can also tap any target’s name to add your own picture, or to replace or remove one you added.</li><li class="for-load">Choose ‘Load images’ to download the survey pictures into this browser. Pictures you add yourself are saved in this browser only.</li><li>Tick “Don’t include” to keep a target out of recommendations and the schedule.</li><li><b>Not on the list?</b> Type its name or number in ‘Search catalog’ (for example M51, NGC 2403 or Veil). Then choose ‘Add to my targets’ or ‘Tick this target’.</li><li>If the search finds nothing, open ‘Add an object by hand’, enter its name, type, RA, Dec and size, and choose ‘Add target’.</li><li>An object that isn’t clear for at least an hour on your date is remembered but not listed.</li></ul></template><input id="photo" type="file" accept="image/*" hidden><dialog id="big" aria-label="Enlarged image"><form method="dialog"><button>Close</button></form><img id="bigi" alt=""><small id="bigc"></small></dialog><script>
+</div></div></main><dialog id="info" aria-label="Help"><div id="infot"></div><form method="dialog"><button>Close</button></form></dialog><template id="info-sched"><h2>Suggested schedule</h2><ul><li>Divides the dark part of the night among your ticked targets, showing when to shoot each one.</li><li>With ‘Recommended by Claude’ selected, targets are picked and ticked for you until you change the ticks yourself.</li><li>‘Max recommendations’ sets how many targets are picked (1 to 14).</li><li>‘Highest altitude’ stops a target being scheduled while it is higher than this, for example to avoid the area straight overhead.</li><li>Fainter targets get more time than bright ones. You can change a target’s brightness rating in its details.</li><li>A target that isn’t clear long enough, or doesn’t fit with the others, is listed as not scheduled.</li><li>The Seestar entry list below gives the same plan with times ready to enter into the Seestar app.</li></ul></template><template id="info-alt"><h2>Altitude through the night</h2><ul><li>Shows how high each plotted target is during the night. Time runs left to right, altitude bottom to top.</li><li>The dashed upright lines mark the start and end of full darkness (Sun 18° below the horizon).</li><li>A curve is solid while the target is above your minimum altitude for that direction, and dashed while it is below.</li><li>A wide, faded band on a curve marks the time suggested for shooting it.</li><li>The black dashed Moon curve shows when the Moon is up.</li><li>Tap on a trace name to remove it and untick that target.</li></ul></template><template id="info-sky"><h2>Dark-sky Paths</h2><ul><li>A map of the sky at your selected site. The center is straight overhead (zenith) and the outer circle is the horizon.</li><li>The shaded shape within the circle is your clear sky, set by the Minimum Altitude Limits boxes spaced at 16 points of the compass around the circle. Each limit can be adjusted from 0 to 90 degrees.</li><li>Each numbered line is a target’s path during darkness, with an arrow showing which way it moves. A path is solid inside your clear sky and dashed outside it.</li><li>‘Swap E and W’ mirrors the picture horizontally.</li></ul></template><template id="info-targets"><h2>Targets</h2><ul><li>Lists objects that are clear for at least an hour of darkness on your date, at your site.</li><li>Tick a target to plot it and build the schedule. ‘Clear targets’ removes all ticks.</li><li>Use ‘Type’ and ‘Order by’ to filter and sort the list.</li><li>Tap a target’s name to reveal additional information: its times, direction, size within the captured image, and brightness rating.</li><li>Click on an image thumbnail to enlarge it.</li><li class="for-photo"><b>If a target has no image, you can add one from your own computer, phone or tablet.</b> Choose ‘Add my photo’ on that target, then pick the picture. You can also tap any target’s name to add your own picture, or to replace or remove one you added.</li><li class="for-load">Choose ‘Load images’ to download the survey pictures into this browser. Pictures you add yourself are saved in this browser only.</li><li>Tick “Don’t include” to keep a target out of recommendations and the schedule.</li><li><b>Not on the list?</b> Type its name or number in ‘Search catalog’ (for example M51, NGC 2403 or Veil). Then choose ‘Add to my targets’ or ‘Tick this target’.</li><li>If the search finds nothing, open ‘Add an object by hand’, enter its name, type, RA, Dec and size, and choose ‘Add object’.</li><li>You can choose a picture for it at the same time.</li><li>To change an object you added, tap its name and choose ‘Edit object’, then ‘Save changes’.</li><li>An object that isn’t clear for at least an hour on your date appears grayed out while you search for its name.</li></ul></template><input id="photo" type="file" accept="image/*" hidden><dialog id="big" aria-label="Enlarged image"><form method="dialog"><button>Close</button></form><img id="bigi" alt=""><small id="bigc"></small></dialog><script>
 // name, type, RA hours, Dec degrees, long side ', short side '
 const CAT=`M31 Andromeda,Galaxy,.712,41.27,190,60
 M33 Triangulum,Galaxy,1.564,30.66,70,42
@@ -338,7 +338,7 @@ SPOOL=[...SSTARS,"NGC 104 47 Tucanae","NGC 362","NGC 55","NGC 300","NGC 1316 For
 function choose(rows,dark){
 const south=+$('lat').value<0,stars=south?SSTARS:STARS,pool=south?SPOOL:POOL;
 const N=Math.min(14,Math.max(1,Math.round(+$('nrec').value)||4)),S=Math.ceil(N*.7);
-const w=r=>r.score+(stars.includes(r.o.n)?3:0),c=rows.filter(r=>pool.includes(r.o.n)&&!skip.has(r.o.n)).sort((a,b)=>w(b)-w(a)),out=[];
+const w=r=>r.score+(stars.includes(r.o.n)?3:0),c=rows.filter(r=>(pool.includes(r.o.n)||mine.some(m=>m.n==r.o.n))&&!skip.has(r.o.n)).sort((a,b)=>w(b)-w(a)),out=[];
 const free=r=>!out.some(p=>p==r||sep(p.o,r.o)<1.5);
 const slices=[...Array(N).keys()].map(i=>dark[Math.floor((i+.5)/N*dark.length)]);
 const at=t=>c.filter(r=>r.a<=t&&r.b>=t);
@@ -375,7 +375,7 @@ D=[dark[0],dark.at(-1)];const f=new Date(D[0]),c=new Date(D[1]),win=[];if(!f.get
 const mid=dark[dark.length>>1],m=moon(days(mid)),ill=(1-Math.cos(sep(m,sun(days(mid)))*R))/2;
 const up=dark.filter(t=>alt(m,t,la,lo)>0).length/dark.length;
 $('night').textContent='';N=`${Math.round(ill*100)}% lit. Dark from ${tm(dark[0])} to ${tm(dark.at(-1))}. `;
-const rows=CAT.filter(o=>!$('type').value||o.k==$('type').value).map(o=>{
+const row=o=>{
 let best=[],run=[];
 for(const t of dark){const a=alt(o,t,la,lo);if(a>=floor(o,t,la,lo)&&a<=max){run.push(t);if(run.length>best.length)best=run}else run=[]}
 const dur=best.length>1?best.at(-1)-best[0]:0,ms=sep(o,m);
@@ -383,7 +383,8 @@ const pt=dark.reduce((p,t)=>alt(o,t,la,lo)>alt(o,p,la,lo)?t:p);
 const fa=dark.find(t=>{const a=alt(o,t,la,lo);return a>=floor(o,t,la,lo)&&a<=max});
 const mid=(dark[0]+dark.at(-1))/2;let tp=mid;for(let t=mid-43e6;t<=mid+43e6;t+=STEP)if(alt(o,t,la,lo)>alt(o,tp,la,lo))tp=t;
 return{o,tp,fa,pt,pa:alt(o,pt,la,lo),a:best[0],b:best.at(-1),dur,ms,score:Math.min(dur/36e5,4)+2*alt(o,pt,la,lo)/90-ill*up*(o.k=='Cluster'?1:o.k=='Nebula'?1.5:3)*(1-ms/180)}
-}).filter(r=>r.dur>=len).sort((x,y)=>y.score-x.score);
+};
+const rows=CAT.filter(o=>!$('type').value||o.k==$('type').value).map(row).filter(r=>r.dur>=len).sort((x,y)=>y.score-x.score);
 // why a searched object has no entry in the list
 WHY=o=>{let run=0,best=0,prev;for(const t of dark){const a=alt(o,t,la,lo);if(a>=floor(o,t,la,lo)&&a<=max){run=prev===undefined?0:run+t-prev;prev=t;best=Math.max(best,run)}else prev=undefined}
 if(best<=36e5)return'Object is not visible and so not listed.'; // needs more than 60 continuous minutes
@@ -402,7 +403,9 @@ rows.sort(by[document.querySelector('[name=ord]:checked').value]);
 const rec=document.querySelector('[name=ord]:checked').value=='rec';$('schw').hidden=rec;const sch=rec||$('sch').checked,shown=sch?[...used]:[...sel];timed=sch;S=timed?slots:{};
 entry(slots);
 chart(win,la,lo,shown);
-$('list').innerHTML=rows.map(r=>{const o=r.o,fit=!o.w?'size not listed':Math.max(o.w,o.h)<=Math.max(...frame())&&Math.min(o.w,o.h)<=Math.min(...frame())?'fits the frame':'needs mosaic mode or a crop';
+const ghosts=(hits||[]).filter(o=>!rows.some(r=>r.o.n==o.n)&&WHY(o)).map(o=>({...row(o),ghost:true}));
+GHOST=new Set(ghosts.map(r=>r.o.n));if($('cpicw'))$('cpicw').hidden=!assets;
+$('list').innerHTML=[...ghosts,...rows].map(r=>{const o=r.o,fit=!o.w?'size not listed':Math.max(o.w,o.h)<=Math.max(...frame())&&Math.min(o.w,o.h)<=Math.min(...frame())?'fits the frame':'needs mosaic mode or a crop';
 let d='';
 // small altitude path on every card; the name button swaps it for the full plot
 const mx=t=>30+(t-win[0])/(win.at(-1)-win[0])*262,my=a=>98-Math.max(a,0)/90*90,grid=[30,60,90].map(a=>`<path d="M30 ${my(a)}H292" stroke="var(--line)" stroke-width="1.5"/><text x="26" y="${my(a)+5}" text-anchor="end">${a}°</text>`).join('')+hours(win[0],win.at(-1)).filter(t=>new Date(t).getHours()%2==0).map(t=>`<path d="M${mx(t)} 93V103" stroke="var(--mut)" stroke-width="2"/><text x="${mx(t)}" y="118" text-anchor="middle">${hl(t)}</text>`).join(''),mc=shown.includes(o.n)&&shown.indexOf(o.n)<C.length?`var(--red,${C[shown.indexOf(o.n)]})`:'var(--acc)',
@@ -419,9 +422,9 @@ const pbtn=assets?`<div class="pb"><button data-photo="${o.n}">${photos[o.n]?'Re
 const bare=!photos[o.n]&&!hasThumb(o)&&Object.keys(THUMB).length>0;
 if(open==o.n){const x=t=>(t-win[0])/(win.at(-1)-win[0])*300,y=a=>100-Math.max(a,0)/90*100;
 const ticks=hours(win[0],win.at(-1)).map(t=>`<path d="M${x(t)} 0V100" stroke="var(--line)"/><text x="${x(t)}" y="110" text-anchor="middle" style="font-size:8px;fill:var(--mut)">${hl(t)}</text>`).join('')+D.map(t=>`<path d="M${x(t)} 0V100" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="5 3"/>`).join('');
-d=`<div class="gap"></div>${pbtn}<label style="display:block;margin:.3rem 0">Brightness <select data-rate="${o.n}">${[1,2,3].map(v=>`<option value="${v}"${rating(o)==v?' selected':''}>${RATES[v]}</option>`).join('')}</select></label><small>${timed&&slots[o.n]?`Shoot ${tm(slots[o.n][0])} to ${tm(slots[o.n][1])} · `:''}${pk(r)?'Recommended · ':''}${o.k}, peaks ${Math.round(alt(o,r.tp,la,lo))}° at ${tm(r.tp)}, clear ${tm(r.a)} to ${tm(r.b)} (${(r.dur/36e5).toFixed(1)} h), ${Math.round(r.ms)}° from Moon, ${fit}</small><small>${r.fa==dark[0]?'Already clear at dark, ':'Appears '}${tm(r.fa)}: azimuth ${Math.round(az(o,r.fa,la,lo))%360}°, ${SIDE[side(az(o,r.fa,la,lo))]} side, altitude ${Math.round(alt(o,r.fa,la,lo))}°</small><svg viewBox="-22 -5 330 119" role="img" aria-label="Altitude through the night">${[30,60,90].map(a=>`<path d="M0 ${y(a)}H300" stroke="var(--line)"/><text x="-3" y="${y(a)+3}" text-anchor="end" style="font-size:8px;fill:var(--mut)">${a}°</text>`).join('')}${ticks}${hil(o,x,y,la,lo,'var(--acc)')}${seg(o,win,x,y,la,lo,'var(--acc)',2)}</svg><small>Altitude, with vertical dashed lines where dark begins and ends (0–90°). Dashed where it is below your limit for that direction.</small>
+d=`<div class="gap"></div>${pbtn}${mine.some(m=>m.n==o.n)?`<div style="margin:.3rem 0"><button data-edit="${o.n}">Edit object</button> <button data-remove="${o.n}">Remove</button></div>`:''}<label style="display:block;margin:.3rem 0">Brightness <select data-rate="${o.n}">${[1,2,3].map(v=>`<option value="${v}"${rating(o)==v?' selected':''}>${RATES[v]}</option>`).join('')}</select></label><small>${timed&&slots[o.n]?`Shoot ${tm(slots[o.n][0])} to ${tm(slots[o.n][1])} · `:''}${pk(r)?'Recommended · ':''}${o.k}, peaks ${Math.round(alt(o,r.tp,la,lo))}° at ${tm(r.tp)}, ${r.a===undefined||r.a==r.b?'not clear while dark':`clear ${tm(r.a)} to ${tm(r.b)} (${(r.dur/36e5).toFixed(1)} h)`}, ${Math.round(r.ms)}° from Moon, ${fit}</small>${r.fa===undefined?'':`<small>${r.fa==dark[0]?'Already clear at dark, ':'Appears '}${tm(r.fa)}: azimuth ${Math.round(az(o,r.fa,la,lo))%360}°, ${SIDE[side(az(o,r.fa,la,lo))]} side, altitude ${Math.round(alt(o,r.fa,la,lo))}°</small>`}<svg viewBox="-22 -5 330 119" role="img" aria-label="Altitude through the night">${[30,60,90].map(a=>`<path d="M0 ${y(a)}H300" stroke="var(--line)"/><text x="-3" y="${y(a)+3}" text-anchor="end" style="font-size:8px;fill:var(--mut)">${a}°</text>`).join('')}${ticks}${hil(o,x,y,la,lo,'var(--acc)')}${seg(o,win,x,y,la,lo,'var(--acc)',2)}</svg><small>Altitude, with vertical dashed lines where dark begins and ends (0–90°). Dashed where it is below your limit for that direction.</small>
 ${(([fw,fh])=>{const L=Math.max(o.w,o.h),S=Math.min(o.w,o.h),ew=fh>=fw?S:L,eh=fh>=fw?L:S,W=Math.max(fw,ew)*1.15,H=Math.max(fh,eh)*1.15;return`<svg viewBox="${-W/2} ${-H/2} ${W} ${H}" style="max-width:16rem;max-height:14rem" role="img" aria-label="Framing"><rect x="${-fw/2}" y="${-fh/2}" width="${fw}" height="${fh}" fill="none" stroke="var(--fg)" vector-effect="non-scaling-stroke"/><ellipse rx="${ew/2}" ry="${eh/2}" fill="var(--acc)" opacity=".5"/></svg>`})(frame())}<small>Approximate size against one frame, long axes aligned.</small>${hasThumb(o)?'':`<div style="margin:.5rem 0">${skyLink(o)}</div>`}`}
-return`<div class="t" style="${skip.has(o.n)?'opacity:.45':''}"><div class="h"><input ${skip.has(o.n)?'disabled':''} type="checkbox" data-s="${o.n}" aria-label="Schedule ${o.n}" ${sel.has(o.n)?'checked':''}><button data-o="${o.n}" aria-expanded="${open==o.n}"><b style="${shown.includes(o.n)&&shown.indexOf(o.n)<C.length?`color:var(--red,${C[shown.indexOf(o.n)]})`:''}">${o.n}</b></button><small>${o.k}</small></div><div class="pics">${photos[o.n]?`<img class="th" loading="lazy" tabindex="0" role="button" title="Enlarge" alt="Your photo of ${o.n}" src="${myPics[photos[o.n]]||''}">`:hasThumb(o)?`<img class="th" loading="lazy" tabindex="0" role="button" title="Enlarge" alt="Sky survey view of ${o.n}" src="data:image/jpeg;base64,${THUMB[o.n]}">`:'<div class="th ph" aria-hidden="true"></div>'}${orb}</div>${mini}${bare&&open!=o.n?pbtn:''}<label style="display:block"><input type="checkbox" data-x="${o.n}" ${skip.has(o.n)?'checked':''}> Don’t include</label>${d}</div>`}).join('')||'<p>No targets stay in range that long.</p>';
+return`<div class="t" style="${r.ghost?'opacity:.5;filter:grayscale(1)':skip.has(o.n)?'opacity:.45':''}">${r.ghost?`<small style="display:block;font-weight:600">${WHY(o).startsWith('Object is hidden')?'Hidden by the Type filter':'Not visible on this date'}</small>`:''}<div class="h"><input ${skip.has(o.n)||r.ghost?'disabled':''} type="checkbox" ${r.ghost?'data-ghost':''} data-s="${o.n}" aria-label="Schedule ${o.n}" ${sel.has(o.n)?'checked':''}><button data-o="${o.n}" aria-expanded="${open==o.n}"><b style="${shown.includes(o.n)&&shown.indexOf(o.n)<C.length?`color:var(--red,${C[shown.indexOf(o.n)]})`:''}">${o.n}</b></button><small>${o.k}</small></div><div class="pics">${photos[o.n]?`<img class="th" loading="lazy" tabindex="0" role="button" title="Enlarge" alt="Your photo of ${o.n}" src="${myPics[photos[o.n]]||''}">`:hasThumb(o)?`<img class="th" loading="lazy" tabindex="0" role="button" title="Enlarge" alt="Sky survey view of ${o.n}" src="data:image/jpeg;base64,${THUMB[o.n]}">`:'<div class="th ph" aria-hidden="true"></div>'}${orb}</div>${mini}${bare&&open!=o.n?pbtn:''}<label style="display:block"><input type="checkbox" data-x="${o.n}" ${skip.has(o.n)?'checked':''}> Don’t include</label>${d}</div>`}).join('')||'<p>No targets stay in range that long.</p>';
 }
 // Longest equal minimum block for every target, then spare time is shared out
 const BRIGHT="NGC 3372 Carina Nebula|NGC 2070 Tarantula|M31 Andromeda|M42 Orion|M8 Lagoon|M16 Eagle Nebula|M17 Checkmark Nebula|M20 Trifid Nebula|M27 Dumbbell|M57 Ring Nebula|NGC 40 Bow-Tie nebula|NGC 2261 Hubble's Nebula|NGC 2392 Eskimo Nebula|NGC 3242 Jupiter's Ghost Nebula|NGC 6543 Cat's Eye Nebula|NGC 6826 Blinking Planetary|NGC 7662 Copeland's Blue Snowball".split('|'),FAINT="IC 2944 Running Chicken|NGC 6188 Fighting Dragons|IC 434 Horsehead|IC 443 Jellyfish|IC 405 Flaming Star|NGC 1499 California|IC 1805 Heart|NGC 2264 Cone|NGC 7822|IC 410|IC 417|IC 1396|IC 1848|IC 2118 the Witch Head Nebula|IC 2177|IC 5070 Pelican Nebula|IC 5146 Cocoon Nebula|Sh2-155 Cave|Sh2-129 Flying Bat|Sh2-101 Tulip|Sh2-240 Spaghetti|Sh2-308 Dolphin Head|IC 342|M74|NGC 925|NGC 4236|NGC 4395|NGC 4656".split('|'),RATES={1:'Bright',2:'Medium',3:'Faint'};
@@ -530,7 +533,7 @@ let rate={};try{rate=cleanRate(JSON.parse(localStorage.getItem('rate')))}catch(e
 let sites={};try{sites=JSON.parse(localStorage.getItem('sites'))||{}}catch(e){}
 const at=()=>$('lat').value+','+$('lon').value,here=()=>$('site').value||at(),keep=k=>{sites[k]=IDS.map(i=>$(i).value);try{localStorage.setItem('sites',JSON.stringify(sites))}catch(e){}};
 let last=here();
-document.addEventListener('change',e=>{const t=e.target,X=t.dataset.x;if(t.dataset.rate){rate[t.dataset.rate]=+t.value;try{localStorage.setItem('rate',JSON.stringify(rate))}catch(e){}}if(X){if(t.checked){skip.add(X);sel.delete(X)}else skip.delete(X);try{localStorage.setItem('skip',JSON.stringify([...skip]))}catch(e){}}if(t.id=='nrec'){auto=true;document.querySelector('[name=ord][value=rec]').checked=true}if(t.dataset.s)auto=false;if(t.value=='rec')auto=true;if(t.dataset.s)t.checked?sel.add(t.dataset.s):sel.delete(t.dataset.s);
+document.addEventListener('change',e=>{const t=e.target,X=t.dataset.x;if(['q','cn','ck','cra','cde','csz','cpic'].includes(t.id))return;if(t.dataset.rate){rate[t.dataset.rate]=+t.value;try{localStorage.setItem('rate',JSON.stringify(rate))}catch(e){}}if(X){if(t.checked){skip.add(X);sel.delete(X)}else skip.delete(X);try{localStorage.setItem('skip',JSON.stringify([...skip]))}catch(e){}}if(t.id=='nrec'){auto=true;document.querySelector('[name=ord][value=rec]').checked=true}if(t.dataset.s)auto=false;if(t.value=='rec')auto=true;if(t.dataset.s){t.checked?sel.add(t.dataset.s):sel.delete(t.dataset.s);}
 if(t.id=='site'&&t.value)[$('lat').value,$('lon').value]=P[t.value].split(',');
 const k=here();if(k!=last){keep(last);const v=sites[k]||sites[at()];if(v)IDS.forEach((i,n)=>$(i).value=v[n]);last=k}else if(IDS.includes(t.id))keep(k);save();draw();ui();if(t.id!='q'&&hits.length)find()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){open=open==b.dataset.o?'':b.dataset.o;draw()}});
@@ -540,7 +543,7 @@ if(Math.abs(v[0])<=90&&Math.abs(v[1])<=180)return v.map(x=>x.toFixed(2))}
 $('paste').oninput=()=>{const t=$('paste').value.trim(),v=pair(t);$('pmsg').textContent=v?'Latitude and longitude filled in.':t?'Paste both numbers, latitude first.':'';if(v){[$('lat').value,$('lon').value]=v;$('lat').dispatchEvent(new Event('change',{bubbles:true}))}};
 const store=()=>{try{localStorage.setItem('places',JSON.stringify(P))}catch(e){}};
 let armed=null;function twice(b,text){if(armed===b)return armed=null,true;const was=b.textContent;armed=b;b.textContent=text;setTimeout(()=>{if(armed===b){armed=null;b.textContent=was}},4000);return false}
-function total(){$('tot').textContent='(Total targets: '+document.querySelectorAll('#list [data-s]').length+')'}
+function total(){$('tot').textContent='(Total targets: '+document.querySelectorAll('#list [data-s]:not([data-ghost])').length+')'}
 new MutationObserver(total).observe($('list'),{childList:true,subtree:true});
 function ui(){show();const n=$('site').value,diff=!!n&&P[n]!=at();$('pw').hidden=$('nmw').hidden=$('add').hidden=n!='';if(n)$('paste').value=$('pmsg').textContent='';$('delsite').hidden=!n||n=='Nevada City';$('delsite').textContent='Delete this site';armed=null;$('over').hidden=$('back').hidden=!diff;$('tmp').textContent=diff?`Temporary coordinates. ${n} is stored as ${P[n].split(',').map(face).join(', ')}.`:''}
 $('delsite').onclick=()=>{const n=$('site').value;if(!n||!twice($('delsite'),'Tap again to delete '+n))return;
@@ -12726,27 +12729,28 @@ for(const o of mine)if(!CAT.some(c=>c.n==o.n))CAT.push(o);
 const keepMine=()=>{try{localStorage.setItem('mine',JSON.stringify(mine))}catch(e){}};
 const clean=s=>s.replace(/[&<>"`,]/g,'').trim(),key=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^messier/,'m');
 const same=(a,b)=>Math.abs(a.de-b.de)<.15&&Math.abs(a.ra-b.ra)<.012;
-let hits=[];
+var hits=[],GHOST=new Set;
 const card=o=>[...document.querySelectorAll('#list [data-s]')].find(e=>e.dataset.s==o.n)?.closest('.t');
 let sure=false,timer;
 function jump(o){clearTimeout(timer);const c=o&&card(o);if(!c)return;
-$('found').innerHTML=`<small role="status">Jumped to ${o.n} in the list below.</small>${mine.some(m=>m.n==o.n)?`<button data-del="${hits.indexOf(o)}">Remove</button>`:''}`;
+$('found').innerHTML=`<small role="status">Jumped to ${o.n} in the list below.</small>${mine.some(m=>m.n==o.n)?`<button data-edit="${o.n}">Edit</button> <button data-del="${hits.indexOf(o)}">Remove</button>`:''}`;
 c.style.outline='3px solid var(--acc)';setTimeout(()=>c.style.outline='',3000);c.scrollIntoView({block:'center',behavior:'smooth'})}
 var WHY=()=>'';
 function find(){
-const raw=$('q').value.trim(),q=key(raw);if(q.length<2){$('found').innerHTML='';hits=[];return}
+const raw=$('q').value.trim(),q=key(raw);if(q.length<2){$('found').innerHTML='';hits=[];if(GHOST.size)draw();return}
 const exact=[],part=[],isId=/^(m|ngc|ic|b|c)\d/.test(q);
-const test=(o,ids,name)=>{if(ids.some(i=>key(i)==q))exact.push(o);else if(isId?ids.some(i=>key(i).startsWith(q)):key(name).includes(q))part.push(o)};
+const test=(o,ids,name)=>{if(ids.some(i=>key(i)==q)||key(o.n)==q)exact.push(o);else if((isId?ids.some(i=>key(i).startsWith(q)):key(name).includes(q))||/\d[a-z]/.test(q)&&key(o.n).startsWith(q))part.push(o)};
 for(const c of CAT)test(c,c.n.match(/^(M\d+|(NGC|IC) \d+|Sh2-\d+)/g)||[],c.n);
 for(const l of ALL){const a=l.split('|'),ids=a[0].split('/');
 test({n:ids[0]+(a[1]?' '+a[1].split(', ')[0]:''),k:{G:'Galaxy',N:'Nebula',C:'Cluster'}[a[2]],ra:+a[3],de:+a[4],w:+a[5],h:+a[6]},ids,a[1])}
 hits=[];for(const o of[...exact,...part]){const c=CAT.find(c=>same(c,o)&&c.k==o.k)||o;if(!hits.includes(c))hits.push(c);if(hits.length==8)break}
 sure=exact.length>0||hits.length==1;
-$('found').innerHTML=hits.map((o,i)=>`<div class="t"><b>${o.n}</b><small>${o.k}${o.w?', '+o.w+'\u2032 \u00d7 '+o.h+'\u2032':''}</small>${card(o)?`<button data-go="${i}">Go to target</button>`:`<small role="status" style="color:var(--fg)">${WHY(o)}</small><button data-add="${i}">${sel.has(o.n)?'Untick this target':CAT.includes(o)?'Tick this target':'Add to my targets'}</button> <button data-skip="${i}">${skip.has(o.n)?'Include again':'Don\u2019t include'}</button>`}${mine.some(m=>m.n==o.n)?` <button data-del="${i}">Remove</button>`:''} ${skyLink(o)}</div>`).join('')||'<small>No match. Add it by hand below.</small>'}
+const grey=hits.filter(o=>GHOST.has(o.n)||!card(o));if(grey.length!=GHOST.size||grey.some(o=>!GHOST.has(o.n)))draw();
+$('found').innerHTML=hits.map((o,i)=>`<div class="t"><b>${o.n}</b><small>${o.k}${o.w?', '+o.w+'\u2032 \u00d7 '+o.h+'\u2032':''}</small>${card(o)&&!GHOST.has(o.n)?`<button data-go="${i}">Go to target</button>`:`<small role="status" style="color:var(--fg)">${WHY(o)}</small><button data-add="${i}">${sel.has(o.n)?'Untick this target':CAT.includes(o)?'Tick this target':'Add to my targets'}</button> <button data-skip="${i}">${skip.has(o.n)?'Include again':'Don\u2019t include'}</button>`}${mine.some(m=>m.n==o.n)?` <button data-edit="${o.n}">Edit</button> <button data-del="${i}">Remove</button>`:''} ${skyLink(o)}</div>`).join('')||'<small>No match. Add it by hand below.</small>'}
 function use(o){
-if(!CAT.includes(o)){CAT.push(o);mine.push(o);keepMine()}
-auto=false;skip.delete(o.n);sel.add(o.n);$('type').value='';draw();
-return[...document.querySelectorAll('[data-s]')].some(e=>e.dataset.s==o.n)?o.n+' is added and ticked.':o.n+' is saved, but it is not clear long enough on this night to be listed.'}
+const added=!CAT.includes(o);if(added){CAT.push(o);mine.push(o);keepMine()}else{auto=false;sel.add(o.n)}
+skip.delete(o.n);$('type').value='';draw();
+return[...document.querySelectorAll('[data-s]:not([data-ghost])')].some(e=>e.dataset.s==o.n)?o.n+(!added?' is ticked.':sel.has(o.n)?' is added and recommended for this date.':' is added. Tick it to include it in the schedule.'):o.n+' is saved. It is not clear long enough on this date, so it is grayed out.'}
 function coord(s){const p=s.trim().replace(/[hdms:\u00b0'"]/g,' ').trim().split(/\s+/);if(!p[0]||p.length>3||p.some(v=>isNaN(v)))return NaN;
 const v=p.reduce((t,x,i)=>t+Math.abs(+x)/60**i,0);return/^[-\u2212]/.test(p[0])?-v:v}
 // wait for a pause so that typing M101 does not jump to M1 on the way
@@ -12763,11 +12767,53 @@ if(!CAT.includes(o)){CAT.push(o);mine.push(o);keepMine()}
 if(off){skip.add(o.n);sel.delete(o.n)}else skip.delete(o.n);
 try{localStorage.setItem('skip',JSON.stringify([...skip]))}catch(x){}
 draw();find();$('found').insertAdjacentHTML('afterbegin',`<small role="status">${o.n} is ${off?'now marked \u201cDon\u2019t include\u201d':'included again'}.</small>`)}
-if(d.del){const n=hits[+d.del].n;mine=mine.filter(m=>m.n!=n);CAT.splice(CAT.findIndex(c=>c.n==n),1);sel.delete(n);keepMine();find();draw()}};
-$('cadd').onclick=()=>{const n=clean($('cn').value),ra=coord($('cra').value),de=coord($('cde').value.replace('\u2212','-')),w=Math.max(0,+$('csz').value||0);
+if(d.del&&twice(e.target,'Tap again to remove')){const n=hits[+d.del].n;if(editing==n)endEdit();mine=mine.filter(m=>m.n!=n);CAT.splice(CAT.findIndex(c=>c.n==n),1);sel.delete(n);keepMine();find();draw()}};
+const showByName=n=>{$('q').value=n;find();if(sure)jump(hits[0])};
+const picFor=n=>{const f=$('cpic').files[0];if(f&&assets){addPhoto(f,n);$('cpic').value=''}};
+// editing an object you added: the same form, filled with what is saved
+let editing=null,shownAs={};
+const hms=v=>{const a=Math.abs(v),t=Math.round(a*36000)/10,d=Math.floor(t/3600),m=Math.floor(t%3600/60),c=+(t%60).toFixed(1);return(v<0?'-':'')+d+' '+m+' '+c};
+const endEdit=()=>{editing=null;$('cadd').textContent='Add object';$('ccancel').hidden=true;for(const i of['cn','cra','cde','csz','cpic'])$(i).value=''};
+document.addEventListener('click',e=>{const n=e.target.dataset&&e.target.dataset.edit;if(!n)return;const o=mine.find(m=>m.n==n);if(!o)return;
+editing=n;$('cn').value=o.n;$('ck').value=o.k;$('cra').value=hms(o.ra);$('cde').value=(o.de<0?'':'+')+hms(o.de);$('csz').value=o.w||'';$('cpic').value='';
+shownAs={ra:$('cra').value,de:$('cde').value,w:$('csz').value};
+$('cadd').textContent='Save changes';$('ccancel').hidden=false;$('cmsg').textContent='Editing '+n+'.';
+const box=$('cn').closest('details');box.open=true;box.scrollIntoView({block:'center',behavior:'smooth'})});
+document.addEventListener('click',e=>{const n=e.target.dataset&&e.target.dataset.remove;if(!n||!twice(e.target,'Tap again to remove'))return;
+if(editing==n){endEdit();$('cmsg').textContent=''}
+mine=mine.filter(m=>m.n!=n);const i=CAT.findIndex(c=>c.n==n);if(i>=0)CAT.splice(i,1);sel.delete(n);if(open==n)open='';keepMine();find();draw();sync()});
+$('cclear').onclick=()=>{endEdit();$('ck').selectedIndex=0;$('cmsg').textContent=''};
+$('ccancel').onclick=()=>{endEdit();$('cmsg').textContent=''};
+function saveEdit(){const old=editing,o=mine.find(m=>m.n==old);if(!o){endEdit();$('cmsg').textContent='That object is no longer saved.';return}
+const n=clean($('cn').value),raT=$('cra').value,deT=$('cde').value,wT=$('csz').value;
+// a box left as it was keeps the exact saved value
+const ra=raT==shownAs.ra?o.ra:coord(raT),de=deT==shownAs.de?o.de:coord(deT.replace('\u2212','-')),w=wT==shownAs.w?o.w:Math.max(0,+wT||0),h=wT==shownAs.w?o.h:w;
+if(!n||!(ra>=0&&ra<24)||!(Math.abs(de)<=90)){$('cmsg').textContent='Enter a name, RA from 0 to 24 hours and Dec from -90 to 90.';return}
+if(n!=old&&CAT.some(c=>c.n!=old&&key(c.n)==key(n))){$('cmsg').textContent='That name is already used by another object.';return}
+const next={...o,n,k:$('ck').value,ra,de,w,h};
+mine=mine.map(m=>m.n==old?next:m);const i=CAT.findIndex(c=>c.n==old);if(i<0)CAT.push(next);else CAT[i]=next;
+if(n!=old){ // its tick, exclusion, photo and brightness follow the new name
+for(const set of[sel,skip])if(set.delete(old))set.add(n);
+for(const map of[photos,rate])if(map[old]!==undefined){map[n]=map[old];delete map[old]}
+if(open==old)open=n;
+try{localStorage.setItem('skip',JSON.stringify([...skip]));localStorage.setItem('photos',JSON.stringify(photos));localStorage.setItem('rate',JSON.stringify(rate))}catch(x){}}
+keepMine();picFor(n);endEdit();$('q').value=n;find();draw();if(card(next))jump(next);$('cmsg').textContent=n+' is saved.';sync()}
+// "Add object" stays grayed out until there is enough to act on
+let lastName,lastKnown=false;
+function inCatalog(n){if(n===lastName)return lastKnown;lastName=n;const q=key(n),is=v=>!!v&&key(v)==q;
+return lastKnown=q.length>1&&(CAT.some(c=>{const id=(c.n.match(/^(M\d+|(NGC|IC) \d+|Sh2-\d+)/)||[''])[0];return is(c.n)||is(id)||is(c.n.slice(id.length))})||ALL.some(l=>{const a=l.split('|');return a[0].split('/').some(is)||(a[1]||'').split(', ').some(is)}))}
+function addReady(){const n=clean($('cn').value),rt=$('cra').value.trim(),dt=$('cde').value.trim(),ra=coord(rt),de=coord(dt.replace('\u2212','-')),placed=ra>=0&&ra<24&&Math.abs(de)<=90;
+$('cadd').disabled=!(n&&(placed||!editing&&(CAT.some(c=>key(c.n)==key(n))||!rt&&!dt&&inCatalog(n))))}
+for(const ev of['input','change','click'])document.addEventListener(ev,()=>setTimeout(addReady));
+$('cclear').addEventListener('click',()=>setTimeout(addReady));
+$('cadd').onclick=()=>{if(editing)return saveEdit();const n=clean($('cn').value),ra=coord($('cra').value),de=coord($('cde').value.replace('\u2212','-')),w=Math.max(0,+$('csz').value||0);
+// a name already in the catalog needs no coordinates: show that object
+if(n&&(CAT.some(c=>key(c.n)==key(n))||!$('cra').value.trim()&&!$('cde').value.trim())){showByName(n);
+if(sure){const o=hits[0],had=CAT.includes(o);if(!had){use(o);showByName(n)}picFor(o.n);$('cmsg').textContent=o.n+(had?' is already in the list.':' is added. The catalog supplied its position and size.')+(WHY(o)?' It is grayed out: '+(WHY(o).startsWith('Object is hidden')?'hidden by the Type filter.':'not visible on this date.'):'');return}
+if(hits.length){$('cmsg').textContent='Several catalog objects match. Choose one under Search catalog.';return}}
 if(!n||!(ra>=0&&ra<24)||!(Math.abs(de)<=90)){$('cmsg').textContent='Enter a name, RA from 0 to 24 hours and Dec from -90 to 90.';return}
 if(CAT.some(c=>c.n==n)){$('cmsg').textContent='That name is already in the list.';return}
-$('cmsg').textContent=use({n,k:$('ck').value,ra,de,w,h:w})};
+$('cmsg').textContent=use({n,k:$('ck').value,ra,de,w,h:w});picFor(n);showByName(n)};
 // Your own photos: shrunk in the browser, stored with the artifact, and listed with the other saved settings
 var myPics={},photos={},assets=null,pmsg={n:'',text:''},target='';
 const cleanPhotos=v=>Object.fromEntries(Object.entries(v&&typeof v=='object'?v:{}).filter(([k,id])=>typeof id=='string'&&/^[\w-]+$/.test(id)));
@@ -12777,7 +12823,8 @@ document.addEventListener('click',e=>{const t=e.target.dataset||{};
 if(t.photo){target=t.photo;$('photo').value='';$('photo').click()}
 if(t.unphoto&&twice(e.target,'Tap again to remove')){const n=t.unphoto,id=photos[n];delete photos[n];note(n,'Photo removed.');sync();
 if(!Object.values(photos).includes(id))assets.delete(id).catch(()=>{})}});
-$('photo').onchange=async()=>{const f=$('photo').files[0],n=target;if(!f||!n)return;note(n,'Saving your photo\u2026');
+$('photo').onchange=()=>addPhoto($('photo').files[0],target);
+async function addPhoto(f,n){if(!f||!n)return;note(n,'Saving your photo\u2026');
 let blob;try{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');
 c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);
 blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));if(!blob)throw 0}catch(e){note(n,'That file could not be read as a picture. Try a JPEG or PNG.');return}
@@ -12852,6 +12899,13 @@ draw();ui();
 const l=b.getBoundingClientRect();if(innerWidth>=900&&l.width&&Math.abs(l.bottom-a.getBoundingClientRect().bottom)<8)root.style.setProperty('--lw',(l.right-h.getBoundingClientRect().left).toFixed(1)+'px')};
 addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit()})();
 </script>
+<style>@media(min-width:760px),(min-width:560px) and (orientation:landscape){aside>div{position:sticky;inset:auto;top:0;height:var(--ah,100vh);box-sizing:border-box;overflow:auto}}</style>
+<script>
+// the Targets column is only as tall as the part of it on screen, so its scroll bar stays in view
+(()=>{const a=document.querySelector('aside'),fit=()=>{const r=a.getBoundingClientRect();a.style.setProperty('--ah',Math.max(240,Math.min(innerHeight,r.bottom)-Math.max(0,r.top))+'px')};
+addEventListener('scroll',fit,{passive:true});addEventListener('resize',fit);addEventListener('load',fit);new ResizeObserver(fit).observe(document.querySelector('.top'));fit()})();
+</script>
+<style>#cadd:disabled{opacity:.4;cursor:default}</style>
 <style>.getimg{margin:.4rem 0;text-align:center}</style>
 <script>
 (()=>{
